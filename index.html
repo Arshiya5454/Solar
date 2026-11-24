@@ -7,13 +7,13 @@
   <link rel="stylesheet" href="style.css" />
   <style>
     :root {
-      --bg-color: #FFFFFF; 
+      --bg-color: #FFFFFF;
       --text-main: #111111;
       --text-muted: #666666;
       --accent: #7DA69D;
       --accent-dark: #5C827A;
       --border-color: #E0E0E0;
-      
+
       /* Dad's colors */
       --ink: #0f3b57;
       --soft: #5b7f96;
@@ -44,14 +44,14 @@
     .reveal {
       opacity: 0;
       transform: translateY(40px) scale(0.98);
-      filter: blur(5px); 
-      transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1); 
+      filter: blur(5px);
+      transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform, opacity, filter;
     }
     .reveal.active {
       opacity: 1;
       transform: translateY(0) scale(1);
-      filter: blur(0); 
+      filter: blur(0);
     }
 
     /* ===== HERO SECTION ===== */
@@ -64,7 +64,7 @@
       position: relative;
       overflow: hidden;
     }
-    
+
     .hero-layout {
       display: flex;
       flex-direction: column;
@@ -243,7 +243,7 @@
       text-align: center;
       margin-top: 10px;
     }
-    
+
     .logo-text-wrap h1 {
       margin: 0;
       /* Increased size for desktop */
@@ -255,25 +255,25 @@
       gap: .3em;
       justify-content: center;
     }
-    
+
     .logo-text-wrap h1 span {
       display: inline-block;
       opacity: 0;
     }
-    
+
     .play .logo-text-wrap h1 span {
       animation: word .8s cubic-bezier(.2,.8,.2,1) both;
     }
-    
+
     .play .logo-text-wrap h1 span:nth-child(1) { animation-delay: 7s; }
     .play .logo-text-wrap h1 span:nth-child(2) { animation-delay: 7.25s; }
     .play .logo-text-wrap h1 span:nth-child(3) { animation-delay: 7.5s; }
-    
+
     @keyframes word {
       from { opacity: 0; transform: translateY(22px); filter: blur(6px); }
       to { opacity: 1; transform: none; filter: blur(0); }
     }
-    
+
     .logo-text-wrap p {
       margin: .6rem 0 0;
       /* Increased size for desktop */
@@ -282,7 +282,7 @@
       color: var(--soft);
       opacity: 0;
     }
-    
+
     .play .logo-text-wrap p {
       animation: fade .9s ease-out 7.9s both;
     }
@@ -298,10 +298,6 @@
     }
     .play .hero-buttons {
       animation: fade .6s ease-out 8.5s both;
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-      .play * { animation-duration: .01s!important; animation-delay: 0s!important; }
     }
 
     /* ===== BUTTONS ===== */
@@ -345,10 +341,10 @@
     .scroll-container {
       position: relative;
       width: 100%;
-      overflow-x: auto; 
-      scroll-behavior: smooth;
-      scrollbar-width: none; 
-      -ms-overflow-style: none; 
+      overflow-x: auto;
+      scroll-behavior: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
       padding-bottom: 20px;
       mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
       -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
@@ -568,8 +564,8 @@
       .hero-layout { gap: 24px; }
       .hero-graphic { height: 400px; }
       /* Reverted to original size for mobile */
-      .logo { width: min(80%, 280px); } 
-      
+      .logo { width: min(80%, 280px); }
+
       /* Reverted to original size for mobile */
       .logo-text-wrap h1 {
         font-size: clamp(2rem,7vw,3.4rem);
@@ -577,15 +573,15 @@
       .logo-text-wrap p {
         font-size: clamp(1rem,3.2vw,1.25rem);
       }
-      
+
       .intro-grid { grid-template-columns: 1fr; gap: 40px; }
       .intro-graphic { height: 300px; }
-      
+
       .services-grid-new { grid-template-columns: 1fr; }
       .edu-layout { grid-template-columns: 1fr; text-align: center; }
       .edu-icon { margin: 0 auto; }
       .edu-content p { margin-left: auto; margin-right: auto; }
-      
+
       .intro-section, .services-new, .projects-preview, .edu-block, .cta-section {
         padding: 80px 0;
       }
@@ -595,7 +591,18 @@
         gap: 20px;
       }
     }
+
+    /* ===== REDUCED MOTION: keep the intro, stop only the endless loops ===== */
+    @media (prefers-reduced-motion: reduce) {
+      .play .gloss.g2 { animation: fadeo 1s ease-out 6.6s both; }
+      .play .tilt { animation: none; }
+      .play .logo::after { animation: shin 1s ease-out 5.6s both; }
+      .play .logo::before { animation: shin 1s ease-out 5.6s both; }
+      .edu-icon { animation: none; }
+      .reveal, .reveal-graphic { transition-duration: .6s; }
+    }
   </style>
+
 </head>
 <body>
 
@@ -629,7 +636,7 @@
 <section class="hero-new">
   <div class="container">
     <div class="hero-layout">
-      
+
       <!-- Logo Graphic -->
       <div class="hero-graphic reveal-graphic" id="logoGraphic" style="transition-delay: 0.2s;">
         <div class="logo" id="logo">
@@ -673,11 +680,11 @@
       </div>
     </div>
   </div>
-  
+
   <div class="scroll-wrapper">
     <div class="scroll-container" id="scrollContainer">
       <div class="scroll-row" id="projectScroll">
-        
+
         <a href="pages/projects/number1/project1.html" class="project-card-min">
           <div class="img-wrapper"><img src="pages/projects/number1/theFullProdo.jpg" alt="نیروگاه خورشیدی سایه‌بان" /></div>
           <h3>نیروگاه خورشیدی سایه‌بان</h3>
@@ -695,7 +702,7 @@
           <h3>نیروگاه خورشیدی صفا</h3>
           <span>فارس | کشاورزی</span>
         </a>
-        
+
         <a href="pages/projects/number4/project4.html" class="project-card-min">
           <div class="img-wrapper"><img src="pages/projects/Thumbnail4.jpg" alt="نیروگاه خورشیدی آفتاب کوهسار" /></div>
           <h3>نیروگاه خورشیدی آفتاب کوهسار</h3>
@@ -764,7 +771,22 @@
   <div class="container">
     <div class="edu-layout">
       <div class="edu-icon-wrap reveal-graphic">
-        <img src="assets/images/icon4.svg" alt="آیکون ۱" class="edu-icon" />
+
+        <!-- SOLAR CARD (replaces icon4.svg) -->
+        <div class="sun-card">
+          <div class="sc-panels">
+            <svg id="sc-svg" role="img" aria-label="آرایه ده پنل خورشیدی با خورشید"></svg>
+          </div>
+
+          <div class="sc-time">
+            <span id="sc-clock">12:00</span>
+            <span id="sc-phase">☀ بیشترین تابش</span>
+          </div>
+          <input id="sc-rg" type="range" min="0" max="180" step="0.5" value="90" aria-label="ساعت روز">
+
+          <div class="sc-gauges" id="sc-gauges"></div>
+        </div>
+
       </div>
       <div class="edu-content reveal">
         <h2>پنل خورشیدی چیست؟</h2>
@@ -796,8 +818,9 @@
   </div>
 </section>
 
+<script src="script.js"></script>
 <script>
-  // ===== 1. Reveal on scroll (IntersectionObserver instead of scroll + getBoundingClientRect) =====
+  // ===== 1. Reveal on scroll (IntersectionObserver) =====
   const revealObserver = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -810,7 +833,7 @@
   document.querySelectorAll(".reveal, .reveal-graphic")
     .forEach(el => revealObserver.observe(el));
 
-  // ===== 2. Infinite project slider =====
+  // ===== 2. Infinite project slider (time-based, same speed on any refresh rate) =====
   const scrollContainer = document.getElementById('scrollContainer');
   const scrollRow = document.getElementById('projectScroll');
 
@@ -819,16 +842,19 @@
     scrollRow.innerHTML = cards + cards;
     let isHovered = false;
     let isTouching = false;
-    const autoScrollSpeed = 1;
+    const autoScrollSpeed = 60; // pixels per second (60 = same as old speed on a 60 Hz screen)
+    let lastScrollT = 0;
 
     scrollContainer.addEventListener('mouseenter', () => isHovered = true);
     scrollContainer.addEventListener('mouseleave', () => isHovered = false);
     scrollContainer.addEventListener('touchstart', () => isTouching = true, { passive: true });
     scrollContainer.addEventListener('touchend', () => isTouching = false);
 
-    function autoScroll() {
+    function autoScroll(now) {
+      const dt = Math.min(0.05, (now - (lastScrollT || now)) / 1000); // cap so tab switches don't jump
+      lastScrollT = now;
       if (!isHovered && !isTouching) {
-        scrollContainer.scrollLeft -= autoScrollSpeed;
+        scrollContainer.scrollLeft -= autoScrollSpeed * dt;
         if (Math.abs(scrollContainer.scrollLeft) >= (scrollContainer.scrollWidth / 2)) {
           scrollContainer.scrollLeft = 0;
         }
@@ -867,9 +893,9 @@
 
   // Vines: N = path segments, NL = leaves. Lower N to ~150 if needed.
   const N = 260, NL = 30, F = 1100;
-  const VINE_FPS = 30;              // vines are soft; 30 fps looks the same
+  const VINE_FPS = 30;
   const VINE_MS = 1000 / VINE_FPS;
-  const VINE_END = 5.6;             // vines are fully gone after ~5.3s
+  const VINE_END = 5.6;
 
   const cb = document.getElementById('cb');
   const cf = document.getElementById('cf');
@@ -907,7 +933,6 @@
     });
   }
 
-  // Canvas size only changes on load/resize, not every frame
   function resizeCanvases() {
     const d = Math.min(2, window.devicePixelRatio || 1);
     const W = innerWidth, H = innerHeight;
@@ -923,7 +948,7 @@
 
   function sm(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
 
-  let T0 = 0, raf = 0, px = 0, py = 0, cx0 = 0, cy0 = 0, last = 0;
+  let T0 = 0, raf = 0, px = 0, py = 0, cx0 = 0, cy0 = 0, last = 0, lastFrame = 0;
 
   addEventListener("pointermove", function (e) {
     py = ((e.clientX / innerWidth) - .5) * 50;
@@ -1021,6 +1046,9 @@
 
   function frame(now) {
     const t = window.__t !== undefined ? window.__t : (now - T0) / 1000;
+    const dt = Math.min(0.05, (now - (lastFrame || now)) / 1000);
+    lastFrame = now;
+    const k = 1 - Math.pow(1 - .07, dt * 60); // same feel as .07 at 60 fps, on any refresh rate
 
     if (t < VINE_END) {
       if (now - lastVine >= VINE_MS) {
@@ -1040,8 +1068,8 @@
       rx = Math.sin(t * .5) * (t > 7 ? 5 : 0) + (t > 7 ? 3 : 0);
     }
 
-    cx0 += (ry - cx0) * .07;
-    cy0 += (rx - cy0) * .07;
+    cx0 += (ry - cx0) * k;
+    cy0 += (rx - cy0) * k;
     const tr = "rotateX(" + cy0.toFixed(2) + "deg) rotateY(" + cx0.toFixed(2) + "deg)";
     if (tr !== lastTilt) {
       tilt.style.transform = tr;
@@ -1060,6 +1088,7 @@
     body.classList.add("play");
     T0 = performance.now();
     last = 0;
+    lastFrame = 0;
     lastVine = -1e9;
     vinesCleared = false;
     raf = requestAnimationFrame(frame);
@@ -1069,6 +1098,228 @@
   play();
 </script>
 
+<!-- SOLAR CARD STYLES -->
+<style>
+.sun-card {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e3ebe6;
+  border-radius: 18px;
+  box-shadow: 0 10px 34px rgba(20,40,30,.09);
+  font-family: Vazirmatn, Tahoma, sans-serif;
+  color: #5a6670;
+  direction: rtl;
+}
+.sc-panels svg { width: 100%; height: auto; display: block; direction: ltr; }
+.sc-time {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #1f2a30;
+}
+.sc-time span:first-child { font-weight: 800; direction: ltr; }
+#sc-rg { width: 100%; direction: ltr; accent-color: #4cae58; margin: 6px 0 10px; }
+.sc-gauges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  border-top: 1px solid #e3ebe6;
+  padding-top: 8px;
+}
+.sc-g svg { width: 100%; height: auto; display: block; direction: ltr; }
+.sc-g text { font-family: Vazirmatn, Tahoma, sans-serif; text-anchor: middle; fill: #1f2a30; }
+.sc-g .vv { font-size: 30px; font-weight: 800; }
+.sc-g .lb { font-size: 13px; fill: #5a6670; }
+.sc-g .un { font-size: 12px; fill: #5a6670; }
+.sc-g .mm { font-size: 10px; fill: #8a969e; }
+</style>
+
+<!-- SOLAR CARD SCRIPT -->
+<script>
+(function () {
+  var SER = 10, PAR = 1, VMP = 41.2, IMP = 15.05, PK = 8, RAD = Math.PI / 180;
+  var C_RED = [230, 57, 70], C_YEL = [244, 180, 0], C_GRN = [76, 174, 88], C_GRAY = [154, 167, 176];
+
+  function eff(p) { return Math.max(0, Math.sin(p * RAD)); }
+
+  function calc(p) {
+    var e = eff(p);
+    var I = IMP * e * PAR;
+    var V = SER * VMP * (0.9 + 0.1 * e) * Math.min(1, e * 8);
+    return { e: e, I: I, V: V, P: V * I / 1000 };
+  }
+
+  function lerpC(a, b, t) {
+    return [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); });
+  }
+  function rgb(c) { return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")"; }
+  function ramp(f) {
+    f = Math.max(0, Math.min(1, f));
+    return f < 0.5 ? lerpC(C_RED, C_YEL, f * 2) : lerpC(C_YEL, C_GRN, (f - 0.5) * 2);
+  }
+  function fillFor(e) { return rgb(lerpC(C_GRAY, ramp(e), Math.min(1, e * 8))); }
+
+  function clock(p) {
+    var h = 6 + 12 * p / 180, H = Math.floor(h), M = Math.round((h - H) * 60);
+    if (M == 60) { H++; M = 0; }
+    return (H < 10 ? "0" : "") + H + ":" + (M < 10 ? "0" : "") + M;
+  }
+
+  // Daily energy (kWh), computed once
+  var TOT = 0, cum = [0], ST = 0.5, NN = 360;
+  for (var i = 0; i < NN; i++) {
+    TOT += calc(i * ST).P * ST * 12 / 180;
+    cum.push(TOT);
+  }
+  function cumAt(p) { return cum[Math.max(0, Math.min(NN, Math.round(p / ST)))]; }
+
+  // ----- Panel + sun SVG -----
+  var svg = document.getElementById("sc-svg");
+  svg.setAttribute("viewBox", "0 0 300 190");
+
+  function sunXY(p) {
+    var f = p / 180;
+    return { x: 30 + 240 * f, y: 80 - 70 * Math.sin(Math.PI * f) };
+  }
+
+  var arcPts = [];
+  for (var a = 0; a <= 180; a += 3) {
+    var q = sunXY(a);
+    arcPts.push(q.x.toFixed(1) + "," + q.y.toFixed(1));
+  }
+
+  var html = '<polyline points="' + arcPts.join(" ") + '" fill="none" stroke="#e3ebe6" stroke-width="2" stroke-dasharray="4 5"/>';
+
+  for (var r = 0; r < 2; r++) {
+    for (var c = 0; c < 5; c++) {
+      var x = 12 + c * 56, y = 100 + r * 46;
+      html += '<rect x="' + x + '" y="' + y + '" width="50" height="40" rx="4" stroke="#1f2a30" stroke-width="2" fill="#9aa7b0"/>';
+      html += '<path d="M' + x + ' ' + (y + 13) + 'H' + (x + 50) + 'M' + x + ' ' + (y + 27) + 'H' + (x + 50) +
+              'M' + (x + 17) + ' ' + y + 'V' + (y + 40) + 'M' + (x + 34) + ' ' + y + 'V' + (y + 40) +
+              '" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>';
+    }
+  }
+  html += '<line x1="0" y1="188" x2="300" y2="188" stroke="#1f2a30" stroke-width="2"/>';
+
+  html += '<g id="sc-sunG"><g id="sc-rays" stroke="#f4b400" stroke-width="2.5" stroke-linecap="round">';
+  for (var k = 0; k < 8; k++) {
+    var ang = k * 45 * RAD;
+    var r1 = 16, r2 = (k % 2 ? 22 : 27);
+    html += '<line x1="' + (Math.cos(ang) * r1).toFixed(1) + '" y1="' + (Math.sin(ang) * r1).toFixed(1) +
+            '" x2="' + (Math.cos(ang) * r2).toFixed(1) + '" y2="' + (Math.sin(ang) * r2).toFixed(1) + '"/>';
+  }
+  html += '</g><circle r="11" fill="#f4b400" stroke="#e0a000" stroke-width="2"/></g>';
+
+  svg.innerHTML = html;
+  var sunG = document.getElementById("sc-sunG");
+  var raysG = document.getElementById("sc-rays");
+  var panelRects = svg.querySelectorAll("rect");
+
+  // ----- Circular gauges -----
+  // f=0 is the left end, f=1 is the right end, arc over the top
+  function arcPt(f, rad) {
+    var th = Math.PI * (1 - f);
+    return [100 + rad * Math.cos(th), 100 - rad * Math.sin(th)];
+  }
+  function arcD(f1, f2, rad) {
+    var p1 = arcPt(f1, rad), p2 = arcPt(f2, rad);
+    return "M" + p1[0].toFixed(1) + " " + p1[1].toFixed(1) +
+           " A" + rad + " " + rad + " 0 0 1 " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+  }
+  var ZONES = [[0, 0.35, "#e63946"], [0.35, 0.7, "#f4b400"], [0.7, 1, "#4cae58"]];
+
+  var GAUGES = [
+    { k: "v",   label: "ولتاژ",        unit: "V",   max: 500, dec: 0 },
+    { k: "a",   label: "جریان",        unit: "A",   max: 20,  dec: 1 },
+    { k: "p",   label: "توان",         unit: "kW",  max: PK,  dec: 2 },
+    { k: "eff", label: "بازده تابش",   unit: "%",   max: 100, dec: 0 },
+    { k: "e",   label: "تا اکنون",     unit: "kWh", max: 60,  dec: 1 },
+    { k: "t",   label: "تولید کل روز", unit: "kWh", max: 60,  dec: 1 }
+  ];
+
+  var wrap = document.getElementById("sc-gauges");
+  var G = {};
+
+  GAUGES.forEach(function (g) {
+    var div = document.createElement("div");
+    div.className = "sc-g";
+    var s = '<svg viewBox="0 0 200 128" role="img" aria-label="' + g.label + '">';
+    ZONES.forEach(function (z) {
+      s += '<path d="' + arcD(z[0], z[1], 80) + '" stroke="' + z[2] + '" stroke-width="14" fill="none"/>';
+    });
+    s += '<path d="' + arcD(0, 1, 56) + '" stroke="#1f2a30" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round" fill="none" opacity=".55"/>';
+    s += '<path class="ov" stroke="#fff" stroke-opacity=".7" stroke-width="14" fill="none" d=""/>';
+    s += '<circle class="kn" r="7" fill="#fff" stroke="#1f2a30" stroke-width="3" cx="20" cy="100"/>';
+    s += '<text class="lb" x="100" y="58">' + g.label + '</text>';
+    s += '<text class="vv" x="100" y="90">0</text>';
+    s += '<text class="un" x="100" y="110">' + g.unit + '</text>';
+    s += '<text class="mm" x="20" y="124">0</text>';
+    s += '<text class="mm" x="180" y="124">' + g.max + '</text>';
+    s += '</svg>';
+    div.innerHTML = s;
+    wrap.appendChild(div);
+    G[g.k] = {
+      max: g.max, dec: g.dec,
+      ov: div.querySelector(".ov"),
+      kn: div.querySelector(".kn"),
+      vv: div.querySelector(".vv")
+    };
+  });
+
+  function setG(key, val) {
+    var o = G[key];
+    var f = Math.max(0, Math.min(1, val / o.max));
+    o.ov.setAttribute("d", f >= 1 ? "" : arcD(f, 1, 80));
+    var p = arcPt(f, 80);
+    o.kn.setAttribute("cx", p[0].toFixed(1));
+    o.kn.setAttribute("cy", p[1].toFixed(1));
+    o.vv.textContent = val.toFixed(o.dec);
+  }
+
+  // ----- Controls -----
+  var rg = document.getElementById("sc-rg");
+  var $ = function (id) { return document.getElementById(id); };
+  var curP = +rg.value, spin = 0, lastT = 0;
+
+  function show(p) {
+    curP = p;
+    var o = calc(p);
+    var fill = fillFor(o.e);
+    for (var j = 0; j < panelRects.length; j++) panelRects[j].setAttribute("fill", fill);
+
+    var s = sunXY(p);
+    sunG.setAttribute("transform", "translate(" + s.x.toFixed(1) + "," + s.y.toFixed(1) + ")");
+    sunG.setAttribute("opacity", (0.35 + 0.65 * o.e).toFixed(2));
+    raysG.style.display = o.e > 0.01 ? "" : "none";
+
+    $("sc-clock").textContent = clock(p);
+    $("sc-phase").textContent = p < 20 || p > 160 ? "🌅 طلوع / غروب" : p > 70 && p < 110 ? "☀ بیشترین تابش" : "🌤 تابش متوسط";
+
+    setG("v", o.V);
+    setG("a", o.I);
+    setG("p", o.P);
+    setG("eff", o.e * 100);
+    setG("e", cumAt(p));
+    setG("t", TOT);
+  }
+
+  function spinLoop(now) {
+    var dt = Math.min(0.05, (now - (lastT || now)) / 1000);
+    lastT = now;
+    spin = (spin + 30 * dt) % 360;
+    raysG.setAttribute("transform", "rotate(" + spin.toFixed(1) + ")");
+    requestAnimationFrame(spinLoop);
+  }
+
+  rg.addEventListener("input", function () { show(+this.value); });
+  show(curP);
+  requestAnimationFrame(spinLoop);
+})();
+</script>
 
 </body>
 </html>
