@@ -796,24 +796,21 @@
   </div>
 </section>
 
-<script src="script.js"></script>
 <script>
-  // 1. Reveal on scroll
-  function reveal() {
-    var reveals = document.querySelectorAll(".reveal, .reveal-graphic");
-    for (var i = 0; i < reveals.length; i++) {
-      var windowHeight = window.innerHeight;
-      var elementTop = reveals[i].getBoundingClientRect().top;
-      var elementVisible = 100;
-      if (elementTop < windowHeight - elementVisible) {
-        reveals[i].classList.add("active");
+  // ===== 1. Reveal on scroll (IntersectionObserver instead of scroll + getBoundingClientRect) =====
+  const revealObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("active");
+        obs.unobserve(entry.target);
       }
-    }
-  }
-  window.addEventListener("scroll", reveal);
-  reveal();
+    });
+  }, { rootMargin: "0px 0px -100px 0px" });
 
-  // 2. Infinite Slider
+  document.querySelectorAll(".reveal, .reveal-graphic")
+    .forEach(el => revealObserver.observe(el));
+
+  // ===== 2. Infinite project slider =====
   const scrollContainer = document.getElementById('scrollContainer');
   const scrollRow = document.getElementById('projectScroll');
 
@@ -822,11 +819,11 @@
     scrollRow.innerHTML = cards + cards;
     let isHovered = false;
     let isTouching = false;
-    let autoScrollSpeed = 1; 
+    const autoScrollSpeed = 1;
 
     scrollContainer.addEventListener('mouseenter', () => isHovered = true);
     scrollContainer.addEventListener('mouseleave', () => isHovered = false);
-    scrollContainer.addEventListener('touchstart', () => isTouching = true);
+    scrollContainer.addEventListener('touchstart', () => isTouching = true, { passive: true });
     scrollContainer.addEventListener('touchend', () => isTouching = false);
 
     function autoScroll() {
@@ -842,134 +839,144 @@
   }
 
   // ==========================================
-  // DAD'S ANIMATED LOGO + VINES MATH
+  // DAD'S ANIMATED LOGO + VINES
   // ==========================================
   const logo = document.getElementById('logo');
   const tilt = document.getElementById('tilt');
-  const m = document.body; 
-  
-  var PC = {
+  const body = document.body;
+
+  const PC = {
     tl: 'assets/images/logo-tl.png',
     bl: 'assets/images/logo-bl.png',
     br: 'assets/images/logo-br.png',
     leaf: 'assets/images/logo-leaf.png'
   };
-  var FULL = 'assets/images/logo.png';
-  var FLY = {
+  const FULL = 'assets/images/logo.png';
+  const FLY = {
     tl: ["-320px", "-220px", "260px", "-130deg"],
     leaf: ["320px", "-260px", "320px", "140deg"],
     bl: ["-320px", "260px", "220px", "110deg"],
     br: ["320px", "240px", "360px", "-120deg"]
   };
-  
-  var BX = 0.45;
-  var BY = 0.6;
+
+  const BX = 0.45;
+  const BY = 0.6;
+
+  // 17 keeps the original depth look. Lower it (e.g. 8) only if a device struggles.
+  const LAYERS = 17;
+
+  // Vines: N = path segments, NL = leaves. Lower N to ~150 if needed.
+  const N = 260, NL = 30, F = 1100;
+  const VINE_FPS = 30;              // vines are soft; 30 fps looks the same
+  const VINE_MS = 1000 / VINE_FPS;
+  const VINE_END = 5.6;             // vines are fully gone after ~5.3s
+
+  const cb = document.getElementById('cb');
+  const cf = document.getElementById('cf');
+  const xb = cb.getContext('2d');
+  const xf = cf.getContext('2d');
+  const LEAF = new Image();
+  LEAF.src = 'assets/images/logo-leaf.png';
 
   function build() {
-    var w = logo.offsetWidth, step = w / 85;
+    const w = logo.offsetWidth, step = w / 85;
     tilt.innerHTML = "";
-    ["bl", "br", "tl", "leaf"].forEach(function(k) {
-        var g = document.createElement("div");
-        g.className = "pc " + k;
-        if (FLY[k]) {
-            g.style.setProperty("--fx", FLY[k][0]);
-            g.style.setProperty("--fy", FLY[k][1]);
-            g.style.setProperty("--ry", FLY[k][2]);
-        }
-        for (var i = 16; i >= 0; i--) {
-            var im = document.createElement("img");
-            im.alt = "";
-            im.src = PC[k];
-            im.style.transform = "translateZ(" + (-i * step) + "px)";
-            if (i > 0) im.style.filter = "brightness(" + (.74 - i * .016) + ")";
-            g.appendChild(im);
-        }
-        tilt.appendChild(g);
+    ["bl", "br", "tl", "leaf"].forEach(function (k) {
+      const g = document.createElement("div");
+      g.className = "pc " + k;
+      if (FLY[k]) {
+        g.style.setProperty("--fx", FLY[k][0]);
+        g.style.setProperty("--fy", FLY[k][1]);
+        g.style.setProperty("--ry", FLY[k][2]);
+      }
+      for (let i = LAYERS - 1; i >= 0; i--) {
+        const im = document.createElement("img");
+        im.alt = "";
+        im.src = PC[k];
+        im.style.transform = "translateZ(" + (-i * step) + "px)";
+        if (i > 0) im.style.filter = "brightness(" + (.74 - i * .016) + ")";
+        g.appendChild(im);
+      }
+      tilt.appendChild(g);
     });
-    ["g1", "g2"].forEach(function(c) {
-        var d = document.createElement("div");
-        d.className = "gloss " + c;
-        d.style.setProperty("--m", "url(" + FULL + ")");
-        tilt.appendChild(d);
+    ["g1", "g2"].forEach(function (c) {
+      const d = document.createElement("div");
+      d.className = "gloss " + c;
+      d.style.setProperty("--m", "url(" + FULL + ")");
+      tilt.appendChild(d);
     });
   }
 
-  function sm(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
-  function cl(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  // Canvas size only changes on load/resize, not every frame
+  function resizeCanvases() {
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    const W = innerWidth, H = innerHeight;
+    [cb, cf].forEach(function (c) {
+      c.width = W * d;
+      c.height = H * d;
+    });
+    [xb, xf].forEach(function (x) {
+      x.setTransform(d, 0, 0, d, 0, 0);
+    });
+    xb.lineCap = xf.lineCap = "round";
+  }
 
-  var T0 = 0, raf = 0, px = 0, py = 0, cx0 = 0, cy0 = 0, last = 0;
-  
-  addEventListener("pointermove", function(e) {
+  function sm(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+
+  let T0 = 0, raf = 0, px = 0, py = 0, cx0 = 0, cy0 = 0, last = 0;
+
+  addEventListener("pointermove", function (e) {
     py = ((e.clientX / innerWidth) - .5) * 50;
     px = -((e.clientY / innerHeight) - .5) * 30;
     last = performance.now();
-  });
-
-  var cb = document.getElementById('cb');
-  var cf = document.getElementById('cf');
-  var xb = cb.getContext('2d');
-  var xf = cf.getContext('2d');
-  var LEAF = new Image();
-  LEAF.src = 'assets/images/logo-leaf.png';
-
-  var N = 260, NL = 30, F = 1100;
+  }, { passive: true });
 
   function P3(f, w, h, t) {
-    var bx = (BX - .5) * w, by = (BY - .5) * h;
-    var ph = .6 + f * Math.PI * 2 * 2.3;
-    var R = w * (.1 + .9 * Math.pow(Math.sin(Math.PI * f), .8));
-    var X = R * Math.cos(ph) + bx * (1 - f);
-    var Z = R * Math.sin(ph);
-    var Y = by + w * (.26 * Math.sin(f * Math.PI * 2 * 1.15 + .4) - .1 * f);
-    var ps = t * .55;
-    var ca = Math.cos(ps), sa = Math.sin(ps);
-    var X1 = X * ca + Z * sa;
-    var Z1 = -X * sa + Z * ca;
-    var al = .3;
-    var cA = Math.cos(al), sA = Math.sin(al);
-    var Y2 = Y * cA - Z1 * sA;
-    var Z2 = Y * sA + Z1 * cA;
-    var s = F / (F - Z2);
+    const bx = (BX - .5) * w, by = (BY - .5) * h;
+    const ph = .6 + f * Math.PI * 2 * 2.3;
+    const R = w * (.1 + .9 * Math.pow(Math.sin(Math.PI * f), .8));
+    const X = R * Math.cos(ph) + bx * (1 - f);
+    const Z = R * Math.sin(ph);
+    const Y = by + w * (.26 * Math.sin(f * Math.PI * 2 * 1.15 + .4) - .1 * f);
+    const ps = t * .55;
+    const ca = Math.cos(ps), sa = Math.sin(ps);
+    const X1 = X * ca + Z * sa;
+    const Z1 = -X * sa + Z * ca;
+    const al = .3;
+    const cA = Math.cos(al), sA = Math.sin(al);
+    const Y2 = Y * cA - Z1 * sA;
+    const Z2 = Y * sA + Z1 * cA;
+    const s = F / (F - Z2);
     return [X1 * s, Y2 * s, Z2, s];
   }
 
   function draw(t) {
-    var d = Math.min(2, window.devicePixelRatio || 1);
-    var W = innerWidth, H = innerHeight;
-    [cb, cf].forEach(function(c) {
-      if (c.width !== W * d) {
-        c.width = W * d;
-        c.height = H * d;
-      }
-    });
-    [xb, xf].forEach(function(x) {
-      x.setTransform(d, 0, 0, d, 0, 0);
-      x.clearRect(0, 0, W, H);
-    });
+    const W = innerWidth, H = innerHeight;
+    xb.clearRect(0, 0, W, H);
+    xf.clearRect(0, 0, W, H);
 
-    var r = logo.getBoundingClientRect();
-    var w = r.width, h = r.height;
-    var cx = r.left + w * .5, cy = r.top + h * .5;
+    const r = logo.getBoundingClientRect();
+    const w = r.width, h = r.height;
+    const cx = r.left + w * .5, cy = r.top + h * .5;
 
-    var g = sm((t - 1) / 2.8);
-    var ret = 1 - sm((t - 4.1) / 1.2);
-    var vend = Math.min(g, ret);
+    const g = sm((t - 1) / 2.8);
+    const ret = 1 - sm((t - 4.1) / 1.2);
+    const vend = Math.min(g, ret);
     if (vend <= .002) return;
 
-    var pts = [];
-    for (var i = 0; i <= N; i++) {
-      var f = i / N;
+    const pts = [];
+    for (let i = 0; i <= N; i++) {
+      const f = i / N;
       if (f > vend) break;
       pts.push(P3(f, w, h, t));
     }
 
-    var lw = Math.max(1.5, w * .014);
-    xb.lineCap = xf.lineCap = "round";
+    const lw = Math.max(1.5, w * .014);
 
-    for (var i = 1; i < pts.length; i++) {
-      var a = pts[i - 1], b = pts[i];
-      var zz = (a[2] + b[2]) / 2;
-      var x = zz > 0 ? xf : xb;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      const zz = (a[2] + b[2]) / 2;
+      const x = zz > 0 ? xf : xb;
       x.globalAlpha = zz > 0 ? .8 : .5;
       x.strokeStyle = zz > 0 ? "#4fa84a" : "#78b874";
       x.lineWidth = lw * (a[3] + b[3]) / 2;
@@ -981,26 +988,26 @@
 
     if (!LEAF.complete) return;
 
-    var order = [];
-    for (var k = 1; k <= NL; k++) {
-      var f = .04 + .9 * (k / (NL + 1));
+    const order = [];
+    for (let k = 1; k <= NL; k++) {
+      const f = .04 + .9 * (k / (NL + 1));
       if (f > vend) continue;
-      var sc = sm((vend - f) * 9);
+      const sc = sm((vend - f) * 9);
       if (sc <= .01) continue;
-      var p = P3(f, w, h, t);
-      var q = P3(Math.min(1, f + .012), w, h, t);
+      const p = P3(f, w, h, t);
+      const q = P3(Math.min(1, f + .012), w, h, t);
       order.push({ f: f, p: p, q: q, sc: sc, k: k });
     }
 
-    order.sort(function(a, b) { return a.p[2] - b.p[2]; });
+    order.sort(function (a, b) { return a.p[2] - b.p[2]; });
 
-    order.forEach(function(o) {
-      var p = o.p, q = o.q;
-      var tg = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
-      var side = o.k % 2 ? 1 : -1;
-      var rot = tg + side * (50 + (o.k * 37 % 20)) + 45;
-      var sz = w * (.1 + .1 * (1 - o.f) + ((o.k * 13) % 7) * .004) * p[3] * o.sc;
-      var x = p[2] > 0 ? xf : xb;
+    order.forEach(function (o) {
+      const p = o.p, q = o.q;
+      const tg = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
+      const side = o.k % 2 ? 1 : -1;
+      const rot = tg + side * (50 + (o.k * 37 % 20)) + 45;
+      const sz = w * (.1 + .1 * (1 - o.f) + ((o.k * 13) % 7) * .004) * p[3] * o.sc;
+      const x = p[2] > 0 ? xf : xb;
       x.save();
       x.globalAlpha = p[2] > 0 ? .78 : .42;
       x.translate(cx + p[0], cy + p[1]);
@@ -1010,36 +1017,58 @@
     });
   }
 
+  let lastVine = -1e9, vinesCleared = false, lastTilt = "";
+
   function frame(now) {
-    var t = window.__t !== undefined ? window.__t : (now - T0) / 1000;
-    draw(t);
-    
-    var ry = py, rx = px;
+    const t = window.__t !== undefined ? window.__t : (now - T0) / 1000;
+
+    if (t < VINE_END) {
+      if (now - lastVine >= VINE_MS) {
+        draw(t);
+        lastVine = now;
+      }
+      vinesCleared = false;
+    } else if (!vinesCleared) {
+      xb.clearRect(0, 0, innerWidth, innerHeight);
+      xf.clearRect(0, 0, innerWidth, innerHeight);
+      vinesCleared = true;
+    }
+
+    let ry = py, rx = px;
     if (now - last > 2500) {
       ry = Math.sin(t * .7) * (t > 7 ? 18 : 0);
       rx = Math.sin(t * .5) * (t > 7 ? 5 : 0) + (t > 7 ? 3 : 0);
     }
-    
+
     cx0 += (ry - cx0) * .07;
     cy0 += (rx - cy0) * .07;
-    tilt.style.transform = "rotateX(" + cy0.toFixed(2) + "deg) rotateY(" + cx0.toFixed(2) + "deg)";
-    
+    const tr = "rotateX(" + cy0.toFixed(2) + "deg) rotateY(" + cx0.toFixed(2) + "deg)";
+    if (tr !== lastTilt) {
+      tilt.style.transform = tr;
+      lastTilt = tr;
+    }
+
     raf = requestAnimationFrame(frame);
   }
 
   function play() {
     cancelAnimationFrame(raf);
-    m.classList.remove("play");
+    body.classList.remove("play");
     build();
-    void m.offsetWidth;
-    m.classList.add("play");
+    resizeCanvases();
+    void body.offsetWidth;
+    body.classList.add("play");
     T0 = performance.now();
     last = 0;
+    lastVine = -1e9;
+    vinesCleared = false;
     raf = requestAnimationFrame(frame);
   }
 
+  addEventListener("resize", resizeCanvases);
   play();
 </script>
+
 
 </body>
 </html>
