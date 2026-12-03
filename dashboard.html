@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>داشبورد آرایه ۱۰ پنل ۶۲۰ واتی | هوراد</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap">
+<style>
+:root{
+  --bg: #0b1116;
+  --card: #131c23;
+  --card-elevated: #1a2630;
+  --tx: #94a3b8;
+  --hd: #f1f5f9;
+  --ln: #243542;
+  --primary: #f59e0b;       /* زرد-کهربایی خورشیدی هوراد */
+  --primary-glow: rgba(245, 158, 11, 0.25);
+  --accent: #10b981;        /* سبز انرژی نو / راندمان */
+  --accent-soft: rgba(16, 185, 129, 0.12);
+  --nd: #f8fafc;
+  --solar-blue: #1e3a5f;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--tx);
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  user-select:none;
+  -webkit-font-smoothing:antialiased;
+}
+.app{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px));
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--ln);
+  border-radius:18px;
+  min-height:0;
+  overflow:hidden;
+  position:relative;
+  box-shadow: 0 4px 20px -2px rgba(0,0,0,0.35);
+}
+
+/* نوار ابزار بالا */
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px}
+.brand{font-weight:800;color:var(--hd);font-size:15px;display:flex;align-items:center;gap:8px}
+.brand-dot{width:8px;height:8px;border-radius:50%;background:var(--primary);box-shadow:0 0 8px var(--primary)}
+.brand small{font-weight:400;color:var(--tx);direction:ltr;font-size:13px}
+.sl{display:flex;align-items:center;gap:10px;flex:1 1 260px;min-width:220px}
+.sl b{font-weight:800;color:var(--hd);min-width:48px;direction:ltr;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+
+input[type=range]{
+  flex:1;
+  accent-color:var(--primary);
+  direction:ltr;
+  cursor:pointer;
+}
+
+.seg{
+  display:flex;
+  background:rgba(0,0,0,0.3);
+  border:1px solid var(--ln);
+  border-radius:999px;
+  padding:3px;
+}
+button{
+  font:500 13px Vazirmatn,Tahoma,sans-serif;
+  border:0;
+  background:transparent;
+  color:var(--tx);
+  border-radius:999px;
+  padding:5px 14px;
+  cursor:pointer;
+  transition:all .2s ease;
+  white-space:nowrap;
+}
+button.on{
+  background:linear-gradient(135deg, #f59e0b, #d97706);
+  color:#0f172a;
+  font-weight:700;
+  box-shadow:0 2px 8px rgba(245, 158, 11, 0.35);
+}
+.play{
+  background:rgba(245, 158, 11, 0.12);
+  border:1px solid rgba(245, 158, 11, 0.3);
+  color:var(--primary);
+  width:36px;
+  height:36px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  font-size:13px;
+}
+.play:hover{background:rgba(245, 158, 11, 0.22)}
+
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{
+  font-size:12.5px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--ln);
+  border-radius:999px;
+  padding:5px 12px;
+  color:var(--tx);
+  white-space:nowrap;
+}
+.pill i{font-style:normal;direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--hd)}
+
+svg{display:block;width:100%;height:100%;direction:ltr}
+svg text{font-family:Vazirmatn,Tahoma,sans-serif}
+
+.row1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:12px;min-height:0}
+.row2{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1fr);gap:12px;min-height:0}
+
+/* جعبه آمار کلی */
+.stats{padding:16px 20px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.big{
+  font-size:clamp(36px,5.4vh,56px);
+  font-weight:800;
+  line-height:1;
+  direction:ltr;
+  text-align:right;
+  color:var(--primary);
+  text-shadow:0 0 20px rgba(245, 158, 11, 0.3);
+  font-variant-numeric:tabular-nums;
+}
+.big small{font-size:.38em;font-weight:500;color:var(--tx);margin-inline-start:6px}
+.st{font-size:13px;display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--ln);padding-top:8px}
+.st b{color:var(--hd);direction:ltr;unicode-bidi:isolate;font-weight:700}
+
+/* خطوط پرتو خورشید */
+.bm{fill:none;stroke:#fbbf24;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:4 8;animation:fl .9s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-24}}
+
+@media (min-width:900px) and (min-height:540px){
+  body{height:100dvh;overflow:hidden}
+  .app{height:100dvh}
+  .row1{flex:1.2 1 0}.row2{flex:1 1 0}
+}
+@media (max-width:899px),(max-height:539px){
+  .row1,.row2{grid-template-columns:1fr}
+  .card svg{height:auto}
+}
+@media (prefers-reduced-motion:reduce){.bm{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- هدر و کنترل‌ها -->
+<div class="card top">
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <span>آرایه خورشیدی</span>
+    <small>10 × 620 W · 32°</small>
+  </div>
+  <div class="sl">
+    <button id="bt" class="play" type="button" aria-label="توقف / پخش">❚❚</button>
+    <input id="rg" type="range" min="0" max="180" step=".5" value="90" aria-label="ساعت روز">
+    <b id="itm">12:00</b>
+  </div>
+  <div class="seg">
+    <button id="cA" type="button" class="on">۱۰ سری</button>
+    <button id="cB" type="button">۲×۵</button>
+  </div>
+  <div class="pills">
+    <span class="pill">ارتفاع خورشید: <i id="iel">58°</i></span>
+    <span class="pill">زاویه تابش δ: <i id="idl">0°</i></span>
+  </div>
+</div>
+
+<!-- سطر اول: شبیه‌سازی تابش + گیج‌های آنالوگ -->
+<div class="row1">
+  <div class="card"><svg id="S" viewBox="0 0 490 310" role="img" aria-label="آرایه ده پنل و مسیر خورشید"></svg></div>
+  <div class="card"><svg id="G" viewBox="0 0 780 210" role="img" aria-label="ولت‌متر، آمپرمتر و کیلووات‌متر"></svg></div>
+</div>
+
+<!-- سطر دوم: نمودار روزانه + کارت خروجی عددی -->
+<div class="row2">
+  <div class="card"><svg id="D" viewBox="0 0 640 230" role="img" aria-label="نمودار توان در طول روز"></svg></div>
+  <div class="card stats">
+    <div style="font-size:13px;color:var(--tx)">توان لحظه‌ای خروجی</div>
+    <div class="big" id="sp">0.00<small>kW</small></div>
+    <div class="st"><span>انرژی تولیدی تا الان</span><b id="se">0.0 kWh</b></div>
+    <div class="st"><span>پیش‌بینی تولید کل روز</span><b id="sd">0 kWh</b></div>
+    <div class="st"><span>ولتاژ / جریان نامی</span><b id="sn">412 V / 15.05 A</b></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},NS="http://www.w3.org/2000/svg",TH=32,BEST=90,RAD=Math.PI/180;
+var VMP=41.2,IMP=15.05,PK=8;
+var CFG={A:{ser:10,par:1,vmax:500,imax:20},B:{ser:5,par:2,vmax:250,imax:40}},cfg="A";
+
+function eff(p){return Math.max(0,Math.sin(p*RAD))}
+function calc(p){var e=eff(p),c=CFG[cfg],I=IMP*e*c.par,V=c.ser*VMP*(.9+.1*e)*Math.min(1,e*8);return{e:e,I:I,V:V,P:V*I/1000}}
+
+// پالت پیوسته زرد خورشیدی به سبز اکولوژیک
+function col(f,l){
+  f=Math.max(0,Math.min(1,f));
+  // تغییر هیو از 42 (Amber/Gold) تا 150 (Emerald Green)
+  var hue=Math.round(40 + f*110);
+  return "hsl("+hue+",92%,"+(l||52)+"%)";
+}
+
+function mk(p,n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function tm(p){var h=6+12*p/180,H=Math.floor(h),M=Math.round((h-H)*60);if(M==60){H++;M=0}return(H<10?"0":"")+H+":"+(M<10?"0":"")+M}
+function pe(p){return calc(p).P}
+
+var ST=.5,NN=Math.round(180/ST),cum=[0];
+(function(){var s=0;for(var i=0;i<=NN;i++){s+=pe(i*ST)*(12/NN);cum.push(s)}})();
+var TOT=cum[NN];function cumAt(p){return cum[Math.max(0,Math.min(NN,Math.round(p/ST)))]}
+var ups=[],cur=90;
+function L(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+
+// صحنه آرایه پنل‌ها و خورشید
+(function(){
+var s=$("S"),CX=245,CY=172,RX=215,RY=135,sn=Math.sin(TH*RAD);
+s.innerHTML='<defs><filter id="gw" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><ellipse cx="245" cy="298" rx="190" ry="8" fill="#000" opacity=".4"/><g id="arc" fill="none" stroke-width="5"></g><circle id="be" r="8" fill="none" stroke="#f59e0b" stroke-width="2.5"/><g id="pn"></g><g id="bm" filter="url(#gw)"></g><g id="sun"><circle r="26" fill="#f59e0b" opacity=".25"/><circle r="12" fill="#fbbf24"/></g>';
+
+for(var t=0;t<180;t+=3){
+  mk($("arc"),"line",{
+    x1:CX+RX*Math.cos(t*RAD),y1:CY-RY*Math.sin(t*RAD),
+    x2:CX+RX*Math.cos((t+3.4)*RAD),y2:CY-RY*Math.sin((t+3.4)*RAD),
+    stroke:col(eff(t+1.5)),"stroke-linecap":"round"
+  });
+}
+$("be").setAttribute("cx",CX+RX*Math.cos(BEST*RAD));
+$("be").setAttribute("cy",CY-RY*Math.sin(BEST*RAD));
+
+var h=26+125*sn,k=20*sn,BL=[55,292],BR=[435,292],TL=[55+k,292-h],TR=[435-k,292-h];
+function PP(u,v){return L(L(BL,BR,u),L(TL,TR,u),v)}
+var panels=[];
+for(var r=0;r<2;r++)for(var c=0;c<5;c++){
+  var u0=(c+.04)/5,u1=(c+.96)/5,v0=(r+.05)/2,v1=(r+.95)/2,q=[PP(u0,v0),PP(u1,v0),PP(u1,v1),PP(u0,v1)];
+  var pl=mk($("pn"),"polygon",{
+    points:q.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" "),
+    stroke:"#243c52","stroke-width":2,"stroke-linejoin":"round"
+  });
+  var d="";
+  for(var i=1;i<4;i++){d+="M"+L(q[0],q[1],i/4)+"L"+L(q[3],q[2],i/4)}
+  for(var i=1;i<3;i++){d+="M"+L(q[0],q[3],i/3)+"L"+L(q[1],q[2],i/3)}
+  mk($("pn"),"path",{d:d,stroke:"rgba(255,255,255,0.2)","stroke-width":1,fill:"none"});
+  panels.push([r,pl]);
+}
+
+var bl=[0,1,2,3].map(function(i){return mk($("bm"),"line",{"class":"bm",style:"animation-delay:"+i*.12+"s"})});
+
+ups.push(function(p){
+  var o=calc(p),S=[CX+RX*Math.cos(p*RAD),CY-RY*Math.sin(p*RAD)];
+  $("sun").setAttribute("transform","translate("+S[0]+" "+S[1]+")");
+  panels.forEach(function(q){
+    q[1].setAttribute("fill",o.e<.005 ? "#182430" : col(o.e, 18 + 16*q[0]));
+    q[1].setAttribute("stroke", o.e<.005 ? "#243542" : col(o.e, 45));
+  });
+  [.15,.4,.65,.9].forEach(function(u,i){
+    var T=PP(u,.5),dx=T[0]-S[0],dy=T[1]-S[1],d=Math.sqrt(dx*dx+dy*dy)||1,l=bl[i];
+    l.setAttribute("x1",S[0]+dx/d*16);
+    l.setAttribute("y1",S[1]+dy/d*16);
+    l.setAttribute("x2",T[0]);
+    l.setAttribute("y2",T[1]);
+  });
+  $("bm").style.opacity=.15+.85*o.e;
+});
+})();
+
+// گیج‌های حلقه‌ای ولتاژ، جریان، توان
+(function(){
+var s=$("G"),R=86,ring=[];
+function ang(f){return(210-240*f)*RAD}
+function pt(cx,cy,f,r){var a=ang(f);return[cx+r*Math.cos(a),cy-r*Math.sin(a)]}
+
+function mkRing(cx,unit,title){
+  var cy=108,g=mk(s,"g",{}),seg=[],sc=mk(g,"g",{});
+  // حلقه پس‌زمینه
+  mk(g,"path",{d:"M"+pt(cx,cy,0,R)+"A"+R+","+R+" 0 1 1 "+pt(cx,cy,1,R),fill:"none","stroke-width":12,stroke:"#1c2833","stroke-linecap":"round"});
+
+  for(var i=0;i<60;i++){
+    var f1=i/60,f2=(i+1.15)/60;
+    seg.push([f1,mk(g,"path",{d:"M"+pt(cx,cy,f1,R)+"A"+R+","+R+" 0 0 1 "+pt(cx,cy,f2,R),fill:"none","stroke-width":12,stroke:col(f1+.01)})]);
+  }
+  var kn=mk(g,"circle",{r:8,fill:"#f8fafc",stroke:"#0b1116","stroke-width":3});
+  var val=mk(g,"text",{x:cx,y:cy+10,"font-size":34,"font-weight":800,fill:"var(--hd)","text-anchor":"middle"});
+  mk(g,"text",{x:cx,y:cy+34,"font-size":14,"font-weight":600,fill:"var(--tx)","text-anchor":"middle"}).textContent=unit;
+  mk(g,"text",{x:cx,y:cy-34,"font-size":13,"font-weight":500,fill:"var(--tx)","text-anchor":"middle"}).textContent=title;
+  return{cx:cx,cy:cy,seg:seg,kn:kn,val:val,sc:sc,max:1};
+}
+
+var dl=[mkRing(130,"V","ولتاژ آرایه"),mkRing(390,"A","جریان خروجی"),mkRing(650,"kW","توان لحظه‌ای")];
+
+function build(d,max,major){
+  d.max=max;d.sc.innerHTML="";var n=Math.round(max/major);
+  for(var i=0;i<=n;i++){
+    var f=i/n,a=pt(d.cx,d.cy,f,R-10),b=pt(d.cx,d.cy,f,R-16),c=pt(d.cx,d.cy,f,R-28);
+    mk(d.sc,"line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"var(--ln)","stroke-width":1.5});
+    mk(d.sc,"text",{x:c[0],y:c[1]+4,"font-size":11,fill:"var(--tx)","text-anchor":"middle"}).textContent=Math.round(i*major);
+  }
+}
+
+function setCfg(){
+  var c=CFG[cfg];
+  build(dl[0],c.vmax,c.vmax/5);
+  build(dl[1],c.imax,c.imax/5);
+  build(dl[2],PK,2);
+}
+
+window.__cfg=function(x){
+  cfg=x;setCfg();
+  $("cA").className=x=="A"?"on":"";
+  $("cB").className=x=="B"?"on":"";
+  info();
+  ups.forEach(function(u){u(cur)});
+};
+
+ups.push(function(p){
+  var o=calc(p),v=[o.V,o.I,o.P],t=[o.V.toFixed(0),o.I.toFixed(1),o.P.toFixed(2)];
+  dl.forEach(function(d,i){
+    var f=Math.min(1,v[i]/d.max),k=pt(d.cx,d.cy,f,R);
+    d.kn.setAttribute("cx",k[0]);
+    d.kn.setAttribute("cy",k[1]);
+    d.val.textContent=t[i];
+    d.seg.forEach(function(x){x[1].setAttribute("opacity",x[0]<=f?1:0.08)});
+  });
+});
+setCfg();
+})();
+
+// نمودار توان
+(function(){
+var s=$("D"),X=function(p){return 54+570*p/180},Y=function(k){return 188-k/PK*140};
+var h='<defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.0"/></linearGradient></defs>';
+
+[0,2,4,6,8].forEach(function(v){
+  h+='<line x1="54" y1="'+Y(v)+'" x2="624" y2="'+Y(v)+'" stroke="var(--ln)" stroke-width="1.2"/><text x="44" y="'+(Y(v)+4)+'" font-size="11" fill="var(--tx)" text-anchor="end">'+v+'</text>';
+});
+[0,45,90,135,180].forEach(function(p){
+  h+='<line x1="'+X(p)+'" y1="48" x2="'+X(p)+'" y2="192" stroke="var(--ln)" stroke-width="1.2"/><text x="'+X(p)+'" y="212" font-size="11" fill="var(--tx)" text-anchor="middle">'+tm(p)+'</text>';
+});
+
+h+='<text x="14" y="24" font-size="12" font-weight="700" fill="var(--hd)">توان (kW)</text><line x1="54" y1="'+Y(6.2)+'" x2="624" y2="'+Y(6.2)+'" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 5"/><text x="624" y="'+(Y(6.2)-6)+'" font-size="11" font-weight="700" fill="#10b981" text-anchor="end">ظرفیت نامی: 6.2 kWp</text>';
+s.innerHTML=h;
+
+var ar=mk(s,"polygon",{fill:"url(#areaGrad)"});
+for(var t=0;t<180;t+=1.5){
+  mk(s,"line",{
+    x1:X(t),y1:Y(pe(t)),x2:X(t+1.7),y2:Y(pe(t+1.7)),
+    stroke:col(eff(t+.8)),"stroke-width":3.5,"stroke-linecap":"round"
+  });
+}
+
+var vl=mk(s,"line",{y1:44,y2:188,stroke:"#f59e0b","stroke-width":1.5,"stroke-dasharray":"4 4"});
+var dt=mk(s,"circle",{r:6,fill:"#f59e0b",stroke:"#0b1116","stroke-width":2.5});
+var tx=mk(s,"text",{"font-size":13,"font-weight":800,fill:"var(--hd)","text-anchor":"middle"});
+
+ups.push(function(p){
+  var x=X(p),y=Y(pe(p)),pts=[X(0)+","+Y(0)];
+  for(var t=0;t<=p;t+=3)pts.push(X(t)+","+Y(pe(t)));
+  pts.push(x+","+y,x+","+Y(0));
+  ar.setAttribute("points",pts.join(" "));
+  vl.setAttribute("x1",x);vl.setAttribute("x2",x);
+  dt.setAttribute("cx",x);dt.setAttribute("cy",y);
+  tx.setAttribute("x",Math.min(600,Math.max(80,x)));
+  tx.setAttribute("y",y-12);
+  tx.textContent=pe(p).toFixed(2)+" kW";
+});
+})();
+
+// آمار و ارقام
+function info(){
+  var c=CFG[cfg];
+  $("sn").textContent="\u2066"+(c.ser*VMP).toFixed(0)+" V / "+(c.par*IMP).toFixed(2)+" A\u2069";
+  $("sd").textContent="\u2066"+TOT.toFixed(1)+" kWh\u2069";
+}
+info();
+
+ups.push(function(p){
+  var o=calc(p);
+  $("sp").innerHTML=o.P.toFixed(2)+"<small>kW</small>";
+  $("sp").style.color=o.e<.005 ? "var(--tx)" : col(o.e, 54);
+  $("se").textContent="\u2066"+cumAt(p).toFixed(1)+" kWh\u2069";
+});
+
+// چرخه زمان و کنترل
+var auto=true,t0=performance.now();
+function setAll(p){
+  cur=p;ups.forEach(function(u){u(p)});
+  $("rg").value=p;
+  var el=Math.asin(Math.sin(p*RAD)*Math.cos(TH*RAD))/RAD;
+  $("itm").textContent=tm(p);
+  $("iel").textContent=Math.round(el)+"°";
+  $("idl").textContent=Math.round(Math.abs(p-BEST))+"°";
+}
+
+function icon(){$("bt").textContent=auto?"❚❚":"▶"}
+$("rg").addEventListener("input",function(){auto=false;icon();setAll(+this.value)});
+$("bt").addEventListener("click",function(){auto=!auto;t0=performance.now()-cur/180*16000;icon()});
+$("cA").addEventListener("click",function(){window.__cfg("A")});
+$("cB").addEventListener("click",function(){window.__cfg("B")});
+
+function loop(n){
+  if(auto)setAll(180*((Math.max(0,n-t0)/1000/16)%1));
+  requestAnimationFrame(loop);
+}
+setAll(0);
+requestAnimationFrame(loop);
+window.__set=function(p){auto=false;icon();setAll(p)};
+})();
+</script>
+</body>
+</html>
