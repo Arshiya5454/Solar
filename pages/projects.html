@@ -118,23 +118,6 @@
       text-decoration: underline;
     }
 
-    .projects-cta {
-      text-align: center;
-      margin-top: 48px;
-      padding: 40px 0;
-      background: var(--gray-100);
-      border-radius: var(--radius);
-    }
-    .projects-cta h3 {
-      font-size: 1.6rem;
-      color: var(--secondary);
-      margin-bottom: 8px;
-    }
-    .projects-cta p {
-      color: var(--text-light);
-      margin-bottom: 20px;
-    }
-
     @media (max-width: 992px) {
       .projects-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -181,13 +164,14 @@
       <a href="contact.html">تماس با ما</a>
     </nav>
     <div class="navbar__actions">
-      <a href="consultation.html" class="btn btn-primary">درخواست مشاوره</a>
+      <!-- دکمه درخواست مشاوره از هدر حذف شد -->
       <button class="navbar__toggle" id="menuToggle" aria-label="Toggle navigation">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
 </header>
+
 <!-- ===== HEADER ===== -->
 <section class="projects-header">
   <div class="container">
@@ -201,7 +185,24 @@
   <div class="container">
     <div class="projects-grid">
 
-            <!-- ===== PROJECT 6: MOTAHAR ===== -->
+      <!-- ===== PROJECT 7: ATA (New) ===== -->
+      <div class="project-card">
+        <img src="projects/Thumbnail7.jpg" alt="نیروگاه خورشیدی آتا" class="project-image" loading="lazy" />
+        <div class="body">
+          <h2>نیروگاه خورشیدی آتا</h2>
+          <div class="location">یزد | مسکونی</div>
+          <div class="specs">
+            <span>۶.۴ کیلووات</span>
+            <span>۱۴۰۵</span>
+          </div>
+          <p class="description">
+            طراحی و اجرای نیروگاه خورشیدی ۶.۴ کیلوواتی با ۱۰ پنل ۶۴۰ واتی، سانورتر ۶ کیلووات و ذخیره‌سازی ۱۰ کیلووات‌ساعت برای تأمین برق واحد مسکونی، تجهیزات پرمصرف و شارژ خودروی برقی.
+          </p>
+          <a href="projects/number7/project7.html" class="btn-detail">مشاهده جزئیات پروژه ←</a>
+        </div>
+      </div>
+
+      <!-- ===== PROJECT 6: MOTAHAR ===== -->
       <div class="project-card">
         <img src="projects/Thumbnail6.jpg" alt="نیروگاه خورشیدی مطهر" class="project-image" loading="lazy" />
         <div class="body">
@@ -218,7 +219,7 @@
         </div>
       </div>
 
-      <!-- ===== PROJECT 5 (Newest) ===== -->
+      <!-- ===== PROJECT 5 ===== -->
       <div class="project-card">
         <img src="projects/Thumbnail5.jpg" alt="نیروگاه خانگی کلاه‌فرنگی" class="project-image" loading="lazy" />
         <div class="body">
@@ -303,13 +304,6 @@
         </div>
       </div>
 
-    </div>
-
-    <!-- CTA -->
-    <div class="projects-cta">
-      <h3>پروژه خود را به ما بسپارید</h3>
-      <p>برای دریافت مشاوره و برآورد پروژه خورشیدی خود با ما تماس بگیرید.</p>
-      <a href="consultation.html" class="btn btn-primary">درخواست مشاوره</a>
     </div>
   </div>
 </section>
