@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سامانه خورشیدی هیبرید آزمایشگاه پارس – صفائیه یزد | برق‌آوران هوراد</title>
+  <meta name="description" content="طراحی و اجرای سامانه خورشیدی هیبرید آزمایشگاه پارس صفائیه یزد توسط برق‌آوران هوراد – تأمین برق پایدار تجهیزات حساس آزمایشگاهی با اینورتر گرین‌وات ۱۵ کیلووات و ۳۲ کیلووات‌ساعت ذخیره‌سازی" />
+  <link rel="stylesheet" href="../../../style.css" />
+  <style>
+    .project-detail-header {
+      padding: 140px 0 40px;
+      background: linear-gradient(135deg, #f8fffb, #e6f5ec);
+    }
+    .project-detail-header h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--secondary);
+      max-width: 800px;
+      line-height: 1.3;
+    }
+    .project-detail-header .subtitle {
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .project-detail-header .meta {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .project-detail-header .meta span {
+      background: var(--white);
+      padding: 4px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--secondary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .project-detail-body {
+      padding: 48px 0 80px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .project-detail-body h2 {
+      font-size: 1.8rem;
+      margin-top: 40px;
+      margin-bottom: 12px;
+      color: var(--secondary);
+    }
+    .project-detail-body p {
+      font-size: 1.05rem;
+      line-height: 2;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+    .project-detail-body ul {
+      margin-bottom: 20px;
+      padding-right: 24px;
+      line-height: 2;
+      color: var(--text-dark);
+    }
+    .project-detail-body strong {
+      color: var(--secondary);
+    }
+    .project-back {
+      display: inline-block;
+      margin-bottom: 24px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .project-back:hover {
+      text-decoration: underline;
+      transform: translateX(4px);
+    }
+    
+       /* استایل تصویر میانی متن */
+    .project-inline-image {
+      margin: 28px 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background: transparent; /* Removes the gray box */
+      box-shadow: none; /* Removes the shadow around the box */
+      border-radius: 0;
+    }
+    
+    .project-inline-image img {
+      width: 100%;
+      height: 480px; /* Keeps the uniform height */
+      max-height: 480px;
+      object-fit: contain; /* Shows the whole image without cropping */
+      display: block;
+      cursor: pointer;
+      transition: var(--transition);
+      border-radius: var(--radius); /* Keeps the rounded corners on the image itself */
+    }
+    
+    .project-inline-image img:hover {
+      transform: scale(1.02);
+    }
+
+    .highlight-box {
+      background: var(--primary-light);
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      border-right: 4px solid var(--primary);
+      margin: 24px 0;
+    }
+    .highlight-box strong {
+      color: var(--primary-dark);
+    }
+
+    .project-specs {
+      background: var(--gray-100);
+      padding: 24px 28px;
+      border-radius: var(--radius);
+      margin: 28px 0;
+    }
+    .project-specs h3 {
+      font-size: 1.2rem;
+      color: var(--secondary);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 0.95rem;
+    }
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+    .spec-row .label {
+      color: var(--text-light);
+    }
+    .spec-row .value {
+      color: var(--secondary);
+      font-weight: 600;
+      text-align: left;
+    }
+
+    /* ===== GALLERY ===== */
+    .project-gallery-section {
+      padding: 48px 0 80px;
+      background: #fff;
+      border-top: 1px solid var(--gray-200);
+    }
+    .project-gallery-section h2 {
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--secondary);
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .pure-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .pure-gallery-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      display: block;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      background: var(--gray-100);
+    }
+    .pure-gallery-grid img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .related-projects {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--gray-200);
+    }
+    .related-projects h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 16px;
+    }
+    .related-projects ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .related-projects ul li {
+      margin-bottom: 8px;
+    }
+    .related-projects ul li a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .related-projects ul li a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      box-sizing: border-box;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: var(--radius);
+      object-fit: contain;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      user-select: none;
+    }
+    .lightbox .close {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      font-size: 2.5rem;
+      color: var(--white);
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+      transition: var(--transition);
+      font-weight: 300;
+      z-index: 2;
+    }
+    .lightbox .close:hover {
+      color: var(--gray-200);
+      transform: rotate(90deg);
+    }
+    .lightbox .nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 3rem;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      z-index: 2;
+    }
+    .lightbox .nav:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .lightbox .nav.prev { right: 20px; }
+    .lightbox .nav.next { left: 20px; }
+    .lightbox .counter {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--white);
+      font-size: 0.9rem;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 6px 16px;
+      border-radius: 50px;
+      z-index: 2;
+    }
+
+    @media (max-width: 992px) {
+      .pure-gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .pure-gallery-grid img { height: 200px; }
+    }
+    @media (max-width: 768px) {
+      .project-detail-header h1 { font-size: 1.6rem; }
+      .project-detail-header .subtitle { font-size: 1rem; }
+      .project-detail-body { padding: 24px 16px 60px; }
+      .project-detail-body h2 { font-size: 1.4rem; }
+      .project-detail-body p { font-size: 0.95rem; line-height: 1.8; }
+      .lightbox { padding: 20px; }
+      .lightbox .close { top: 16px; left: 20px; font-size: 2rem; }
+      .lightbox .nav { width: 44px; height: 44px; font-size: 2rem; }
+    }
+    @media (max-width: 480px) {
+      .project-detail-header h1 { font-size: 1.3rem; }
+      .project-specs { padding: 16px 18px; }
+      .spec-row { font-size: 0.85rem; }
+      .pure-gallery-grid { grid-template-columns: 1fr; }
+      .pure-gallery-grid img { height: 180px; } 
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+  <div class="container navbar__wrapper">
+    <a href="../../../index.html" class="navbar__logo">
+      <img src="../../../assets/images/logo.png" alt="برق‌آوران هوراد" class="logo-image" />
+      <span class="logo-text">هوراد</span>
+    </a>
+    <nav class="navbar__links" id="navbarLinks">
+      <a href="../../../index.html">صفحه اصلی</a>
+      <a href="../../services.html">خدمات</a>
+      <a href="../../projects.html" class="active">پروژه‌ها</a>
+      <a href="../../shop.html">فروشگاه</a>
+      <a href="../../blog.html">مقالات</a>
+      <a href="../../about.html">درباره ما</a>
+      <a href="../../contact.html">تماس با ما</a>
+    </nav>
+    <div class="navbar__actions">
+      <button class="navbar__toggle" id="menuToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HEADER ===== -->
+<section class="project-detail-header">
+  <div class="container">
+    <a href="../../projects.html" class="project-back">← بازگشت به پروژه‌ها</a>
+    <div class="subtitle">آزمایشگاه پارس صفائیه – یزد</div>
+    <h1>تأمین برق پایدار برای تجهیزات حساس آزمایشگاهی با انرژی خورشیدی و ذخیره‌سازی هوشمند</h1>
+    <div class="meta">
+      <span>صفائیه یزد</span>
+      <span>درمانی و تشخیصی</span>
+      <span>۱۲.۴ کیلووات‌پیک (قابل ارتقا تا ۱۸.۶ kWp)</span>
+      <span>اینورتر هیبرید ۱۵ کیلووات</span>
+      <span>ذخیره‌سازی ۳۲ kWh</span>
+      <span>بدون تزریق به شبکه</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTENT ===== -->
+<article class="project-detail-body container">
+
+  <h2>معرفی پروژه</h2>
+  <p>
+    آزمایشگاه تشخیص پزشکی پارس، از مراکز فعال ارائه‌دهنده خدمات آزمایشگاهی و تشخیصی در شهر یزد است که در شعبه صفائیه، واقع در بلوار دانشگاه و خیابان شهید تندگویان، به ارائه خدمات تشخیص پزشکی و انجام آزمایش‌های عمومی و تخصصی می‌پردازد. فعالیت چنین مجموعه‌ای مستلزم استفاده مستمر از تجهیزات آزمایشگاهی، دستگاه‌های تشخیصی، یخچال‌های نگهداری نمونه و زیرساخت‌های الکتریکی حساس است؛ موضوعی که پایداری و کیفیت تأمین برق را به یکی از نیازهای مهم آن تبدیل می‌کند.
+  </p>
+  <p>
+    بر همین اساس، شرکت <strong>برق‌آوران هوراد</strong> طراحی و اجرای یک سامانه خورشیدی هیبرید با قابلیت ذخیره‌سازی انرژی و پشتیبانی از بارهای الکتریکی مجموعه را در این مرکز بر عهده گرفت.
+  </p>
+
+  <!-- تصویر میانی ۱ -->
+  <div class="project-inline-image">
+    <img src="midimage1.jpg" alt="پروژه سامانه خورشیدی آزمایشگاه پارس صفائیه یزد - تصویر ۱" />
+  </div>
+
+  <h2>راهکار طراحی و اجرای سامانه</h2>
+  <p>
+    با توجه به ماهیت فعالیت آزمایشگاه و حساسیت تجهیزات مورد استفاده، راهکار انتخاب‌شده صرفاً بر مبنای تولید برق خورشیدی نبود؛ بلکه پایداری تأمین انرژی، امکان استفاده از ذخیره‌سازهای باتری در زمان قطعی برق شبکه و مدیریت بهینه منابع انرژی نیز در طراحی سیستم مورد توجه قرار گرفت.
+  </p>
+  <p>
+    در این پروژه از یک دستگاه <strong>اینورتر هیبرید سه‌فاز Growatt WIT با ظرفیت ۱۵ کیلووات</strong> استفاده شده است. سامانه به <strong>دو دستگاه باتری لیتیومی Growatt HOPE با ظرفیت اسمی ۱۶ کیلووات‌ساعت</strong> برای هر باتری مجهز شده که در مجموع <strong>۳۲ کیلووات‌ساعت</strong> ظرفیت ذخیره‌سازی انرژی را فراهم می‌کنند.
+  </p>
+  <p>
+    در مرحله نخست اجرا، ۲۰ پنل خورشیدی Jinko با توان نامی ۶۲۰ وات نصب شده است که ظرفیت تولیدی اسمی آرایه خورشیدی را به ۱۲٫۴ کیلووات‌پیک می‌رساند.
+  </p>
+  <p>
+    همچنین از ابتدا امکان توسعه سامانه در طراحی پیش‌بینی شده است. زیرساخت و سازه مورد نیاز برای نصب ۱۰ پنل دیگر نیز اجرا و آماده‌سازی شده و با تکمیل این مرحله، تعداد پنل‌ها به ۳۰ عدد و ظرفیت اسمی آرایه خورشیدی به ۱۸٫۶ کیلووات‌پیک افزایش خواهد یافت.
+  </p>
+
+  <!-- تصویر میانی ۲ -->
+  <div class="project-inline-image">
+    <img src="midimage2.jpg" alt="تجهیزات اینورتر هیبرید و باتری‌های لیتیومی آزمایشگاه پارس" />
+  </div>
+
+  <h2>عملکرد سامانه و نحوه تأمین برق آزمایشگاه</h2>
+  <p>
+    این سامانه با هدف <strong>خودمصرفی</strong> طراحی و اجرا شده و <strong>هیچ‌گونه تزریق انرژی به شبکه برق شهری ندارد</strong>.
+  </p>
+  <p>
+    در ساعات تابش مناسب خورشید، انرژی تولیدشده توسط پنل‌ها، برق بارهای متصل به سامانه را تأمین می‌کند. در شرایط تابش کافی، کل مصرف بارهای تحت پوشش، شامل دستگاه‌های آزمایشگاهی، یخچال‌ها، روشنایی و سیستم‌های سرمایشی منتخب، از انرژی خورشیدی تأمین می‌شود.
+  </p>
+  <p>
+    با توجه به مصرف بالای برخی تجهیزات سرمایشی، این بارها از مدار سامانه خورشیدی خارج شده‌اند تا ظرفیت تولید و ذخیره‌سازی انرژی به شکل بهینه در اختیار بارهای اصلی و حساس آزمایشگاه قرار گیرد.
+  </p>
+  <p>
+    در شرایط کاهش تابش خورشید یا ساعات شب، انرژی ذخیره‌شده در باتری‌ها امکان ادامه تأمین برق بارهای متصل را فراهم می‌کند. همچنین در صورت قطع برق شبکه شهری، سامانه با استفاده از ظرفیت ذخیره‌سازی باتری‌ها، پشتیبانی از تجهیزات و بخش‌های تحت پوشش را ادامه می‌دهد.
+  </p>
+  <p>
+    با توجه به حساسیت تجهیزات تشخیصی، سیستم UPS موجود آزمایشگاه نیز در مدار باقی مانده است تا در لحظه تغییر منبع تأمین برق، پیوستگی تغذیه الکتریکی تجهیزات حساس حفظ شود.
+  </p>
+
+  <h2>ملاحظات حفاظتی و کیفیت اجرای الکتریکی</h2>
+  <p>
+    یکی از اولویت‌های طراحی این پروژه، توجه به حساسیت تجهیزات آزمایشگاهی در برابر اختلالات و نوسانات احتمالی شبکه برق بود. به همین منظور، تجهیزات کنترل و حفاظت فاز در بخش‌های ورودی و خروجی اینورتر در نظر گرفته شده‌اند تا شرایط الکتریکی سیستم با دقت بیشتری کنترل شود.
+  </p>
+  <p>
+    همچنین معماری سامانه با در نظر گرفتن ماهیت بارهای مصرفی و نیازهای عملیاتی آزمایشگاه طراحی شده است تا تأمین انرژی تجهیزات اصلی، یخچال‌های نگهداری نمونه‌ها و زیرساخت‌های ضروری مجموعه با قابلیت اطمینان مناسبی انجام شود.
+  </p>
+  <p>
+    <strong>اتاق سرور آزمایشگاه</strong> نیز به همراه سیستم سرمایش اختصاصی آن در میان بارهای متصل به سامانه خورشیدی قرار دارد؛ موضوعی که اهمیت تأمین برق پایدار برای زیرساخت فناوری اطلاعات مجموعه را نشان می‌دهد.
+  </p>
+
+  <h2>طراحی سازه و دسترسی برای نگهداری و تعمیرات</h2>
+  <p>
+    در بخش اجرایی پروژه، با توجه به شرایط معماری ساختمان و فضای موجود، بخشی از ایوان ساختمان با اجرای یک سازه سقفی فلزی آماده‌سازی شد و آرایه پنل‌های خورشیدی بر روی این سازه نصب گردید.
+  </p>
+  <p>
+    یکی از ویژگی‌های شاخص این بخش، <strong>طراحی و اجرای یک راهروی اختصاصی میان ردیف‌های پنل خورشیدی</strong> است. این مسیر با هدف فراهم‌کردن دسترسی ایمن و آسان به پنل‌ها طراحی شده تا عملیات بازدید، نظافت دوره‌ای، سرویس و تعمیرات احتمالی بدون نیاز به عبور از روی سطح پنل‌ها انجام شود. این موضوع علاوه بر تسهیل نگهداری بلندمدت سامانه، به کاهش احتمال آسیب‌های ناشی از تردد غیرضروری روی پنل‌ها نیز کمک می‌کند.
+  </p>
+
+  <!-- تصویر میانی ۳ -->
+  <div class="project-inline-image">
+    <img src="midimage3.jpg" alt="طراحی سازه و راهروی دسترسی پنل‌های خورشیدی آزمایشگاه پارس" />
+  </div>
+
+  <p>
+    همچنین سازه و زیرساخت اجرایی از ابتدا با در نظر گرفتن توسعه ظرفیت سامانه طراحی شده است تا نصب ۱۰ پنل پیش‌بینی‌شده در مرحله بعد، بدون نیاز به بازطراحی اساسی بخش سازه‌ای امکان‌پذیر باشد.
+  </p>
+
+  <h2>مشخصات فنی پروژه</h2>
+
+  <div class="project-specs">
+    <h3>اطلاعات فنی و تجهیزات</h3>
+    <div class="spec-row">
+      <span class="label">نام پروژه</span>
+      <span class="value">سامانه خورشیدی آزمایشگاه پارس</span>
+    </div>
+    <div class="spec-row">
+      <span class="label">محل اجرا</span>
+      <span class="value">یزد – صفائیه، بلوار دانشگاه، خ شهید تندگویان</span>
+    </div>
+    <div class="spec-row">
+      <span class="label">مجری پروژه</span>
+      <span class="value">شرکت برق‌آوران هوراد</span>
+    </div>
+    <div class="spec-row">
+      <span class="label">نوع سامانه</span>
+      <span class="value">هیبرید خورشیدی با ذخیره‌سازی انرژی</span>
+    </div>
+    <div class="spec-row">
+      <span class="label">اینورتر</span>
+      <span class="value">Growatt WIT سه‌فاز، ۱۵ کیلووات</span>
+    </div>
+    <div class="spec-row">
+      <span class="label">باتری ذخیره‌ساز</span>
+      <span class="value">۲ دستگاه Growatt HOPE</span>
+    </div>
+    <div class="spec-row">
+      <span class="label">ظرفیت ذخیره‌سازی</span>
+      <span class="value">۳۲ کیلووات‌ساعت</span>
+    </div>
+    <div class="spec-row">
+      <span class="label">برند و توان هر پنل</span>
+      <span class="value">Jinko – ۶۲۰ وات</span>
+    </div>
+    <div class="spec-row">
+      <span class="label">تعداد پنل‌های فعلی</span>
+      <span class="value">۲۰ عدد (۱۲.۴ کیلووات‌پیک)</span>
+    </div>
+    <div class="spec-row">
+      <span class="label">توسعه آتی پنل‌ها</span>
+      <span class="value">۱۰ عدد پیش‌بینی شده (مجموع ۱۸.۶ kWp)</span>
+    </div>
+    <div class="spec-row">
+      <span class="label">متوسط توان مصرفی مجموعه</span>
+      <span class="value">حدود ۷ تا ۹ کیلووات</span>
+    </div>
+    <div class="spec-row">
+      <span class="label">نحوه بهره‌برداری</span>
+      <span class="value">خودمصرفی، کاملاً مسدود و بدون تزریق به شبکه</span>
+    </div>
+  </div>
+
+  <h2>رویکرد برق‌آوران هوراد</h2>
+  <div class="highlight-box">
+    <strong>برق‌آوران هوراد؛</strong> طراحی و اجرای راهکارهای هوشمند انرژی خورشیدی، متناسب با نیاز واقعی هر مجموعه با تلفیق تولید انرژی خورشیدی، ذخیره‌سازی باتری، مدیریت بارهای مصرفی، ملاحظات حفاظتی و طراحی اصولی سازه و مسیرهای دسترسی ایمن.
+  </div>
+
+</article>
+
+<!-- ===== GALLERY ===== -->
+<section class="project-gallery-section">
+  <div class="container">
+    <h2>گالری تصاویر پروژه آزمایشگاه پارس</h2>
+    <div class="pure-gallery-grid">
+      <img src="Gallery/Image1.jpg" alt="پروژه خورشیدی آزمایشگاه پارس صفائیه - تصویر ۱" />
+      <img src="Gallery/image2.jpg" alt="پروژه خورشیدی آزمایشگاه پارس صفائیه - تصویر ۲" />
+      <img src="Gallery/image3.jpg" alt="پروژه خورشیدی آزمایشگاه پارس صفائیه - تصویر ۳" />
+      <img src="Gallery/image4.jpg" alt="پروژه خورشیدی آزمایشگاه پارس صفائیه - تصویر ۴" />
+      <img src="Gallery/image5.jpg" alt="پروژه خورشیدی آزمایشگاه پارس صفائیه - تصویر ۵" />
+      <img src="Gallery/image6.jpg" alt="پروژه خورشیدی آزمایشگاه پارس صفائیه - تصویر ۶" />
+      <img src="Gallery/image7.jpg" alt="پروژه خورشیدی آزمایشگاه پارس صفائیه - تصویر ۷" />
+      <img src="Gallery/image8.jpg" alt="پروژه خورشیدی آزمایشگاه پارس صفائیه - تصویر ۸" />
+      <img src="Gallery/image9.jpg" alt="پروژه خورشیدی آزمایشگاه پارس صفائیه - تصویر ۹" />
+    </div>
+
+    <!-- ===== RELATED PROJECTS ===== -->
+    <div class="related-projects">
+      <h3>پروژه‌های مرتبط</h3>
+      <ul>
+        <li><a href="../ata/project.html">نیروگاه خورشیدی آتا – یزد (تأمین برق و شارژ خودرو برقی)</a></li>
+        <li><a href="../motahar/project.html">نیروگاه خورشیدی مطهر – تأمین انرژی و خودرو برقی</a></li>
+        <li><a href="../number1/project1.html">نیروگاه خورشیدی سایه‌بان – یزد</a></li>
+        <li><a href="../number2/project2.html">مهر کرمان – نیروگاه خورشیدی مسکونی</a></li>
+        <li><a href="../number3/project3.html">نیروگاه خورشیدی صفا – مزرعه</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <p>برق‌آوران هوراد | مجری تخصصی نیروگاه‌های خورشیدی کوچک‌مقیاس و سامانه‌های هیبرید</p>
+    <p style="font-size:0.85rem; opacity:0.6; margin-top:12px;">
+      © ۱۴۰۵ تمامی حقوق محفوظ است.
+    </p>
+  </div>
+</footer>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox">
+  <button class="close" onclick="closeLightbox()">✕</button>
+  <button class="nav prev" onclick="showPrev(event)">‹</button>
+  <img id="lightboxImg" src="" alt="تصویر بزرگ‌شده گالری آزمایشگاه پارس" />
+  <button class="nav next" onclick="showNext(event)">›</button>
+  <div class="counter" id="lightboxCounter"></div>
+</div>
+
+<script src="../../../script.js"></script>
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  
+  // شامل ۳ تصویر میانی و ۹ تصویر گالری در اسلایدر لایت‌باکس
+  const galleryImages = document.querySelectorAll('.project-inline-image img, .pure-gallery-grid img');
+  let currentIndex = 0;
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  galleryImages.forEach((img, i) => {
+    img.addEventListener('click', () => openLightbox(i));
+  });
+
+  function openLightbox(index) {
+    currentIndex = index;
+    updateLightbox();
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function showNext(e) {
+    if (e) e.stopPropagation();
+    currentIndex = (currentIndex + 1) % galleryImages.length;
+    updateLightbox();
+  }
+
+  function showPrev(e) {
+    if (e) e.stopPropagation();
+    currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+    updateLightbox();
+  }
+
+  function updateLightbox() {
+    lightboxImg.src = galleryImages[currentIndex].src;
+    lightboxCounter.textContent = (currentIndex + 1) + ' / ' + galleryImages.length;
+  }
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  lightbox.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  lightbox.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+  }, { passive: true });
+
+  function handleSwipe() {
+    const threshold = 50;
+    const diff = touchStartX - touchEndX;
+    if (diff > threshold) {
+      showNext();
+    } else if (diff < -threshold) {
+      showPrev();
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'ArrowLeft') showNext();
+    if (e.key === 'ArrowRight') showPrev();
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+
+</body>
+</html>
