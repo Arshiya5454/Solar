@@ -285,14 +285,6 @@
       to { opacity: 1; transform: none; }
     }
 
-    .hero-buttons {
-      opacity: 0;
-      margin-top: 24px;
-    }
-    .play .hero-buttons {
-      animation: fade .6s ease-out 8.5s both;
-    }
-
     /* ===== BUTTONS ===== */
     .btn-minimal {
       display: inline-flex;
@@ -567,14 +559,6 @@
       margin-left: auto;
       margin-right: auto;
     }
-    .cta-section .btn-minimal {
-      background: #fff;
-      color: var(--text-main);
-    }
-    .cta-section .btn-minimal:hover {
-      background: var(--accent);
-      color: #fff;
-    }
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 992px) {
@@ -641,7 +625,7 @@
       <a href="pages/contact.html">تماس با ما</a>
     </nav>
     <div class="navbar__actions">
-      <a href="pages/consultation.html" class="btn btn-primary" style="border-radius: 2px; padding: 10px 24px;">شروع پروژه</a>
+      <!-- Removed "شروع پروژه" button -->
       <button class="navbar__toggle" id="menuToggle" aria-label="Toggle navigation">
         <span></span><span></span><span></span>
       </button>
@@ -672,13 +656,7 @@
         <p>انرژی پاک، آینده‌ای روشن</p>
       </div>
 
-      <!-- CTA Button -->
-      <div class="hero-buttons reveal">
-        <a href="pages/consultation.html" class="btn-minimal">
-          شروع یک پروژه
-          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5M12 19l-7-7 7-7"></path></svg>
-        </a>
-      </div>
+      <!-- Removed CTA Button here -->
 
     </div>
   </div>
@@ -702,9 +680,9 @@
       <div class="scroll-row" id="projectScroll">
 
         <!-- PROJECT 8: LAB PARS -->
-        <a href="pages/projects/number8/project8.html" class="project-card-min">
+        <a href="pages/projects/number8/project.html" class="project-card-min">
           <div class="img-wrapper"><img src="pages/projects/Thumbnail8.jpg" alt="آزمایشگاه پارس" /></div>
-          <h3>نیروگاه خورشیدی آزمایشگاه پارس</h3>
+          <h3>سامانه خورشیدی آزمایشگاه پارس</h3>
           <span>یزد | درمانی</span>
         </a>
 
@@ -842,7 +820,7 @@
   <div class="container reveal">
     <h2>آماده شروع پروژه خورشیدی خود هستید؟</h2>
     <p>همین امروز با ما تماس بگیرید و از مشاوره رایگان بهره‌مند شوید. راهکار مناسب برای فضا، نیاز و بودجه شما طراحی می‌کنیم.</p>
-    <a href="pages/consultation.html" class="btn-minimal">شروع پروژه جدید</a>
+    <!-- Removed the CTA button here -->
   </div>
 </section>
 
