@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>برق‌آوران هوراد | مجری تخصصی نیروگاه خورشیدی</title>
-  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
     :root {
@@ -40,7 +39,7 @@
       z-index: -1;
     }
     #cb { z-index: -1; }
-    #cf { z-index: 10; } /* Foreground vines on top */
+    #cf { z-index: 10; }
 
     .reveal {
       opacity: 0;
@@ -317,12 +316,50 @@
       justify-content: space-between;
       align-items: flex-end;
       margin-bottom: 60px;
+      gap: 20px;
+      flex-wrap: wrap;
     }
     .projects-header-wrap h2 {
       font-size: 3.5rem;
       font-weight: 700;
       margin-bottom: 0;
     }
+
+    /* Clear speed control bar */
+    .speed-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .speed-controls-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+    .speed-pill {
+      border: 1px solid var(--border-color);
+      background: #fff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .speed-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+    .speed-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
     .scroll-wrapper { position: relative; width: 100%; }
     .scroll-container {
       position: relative;
@@ -351,6 +388,7 @@
     }
     @media (max-width: 768px) {
       .project-card-min { width: 300px; }
+      .projects-header-wrap h2 { font-size: 2.2rem; }
     }
     .project-card-min .img-wrapper {
       overflow: hidden;
@@ -626,7 +664,6 @@
       <a href="pages/contact.html">تماس با ما</a>
     </nav>
     <div class="navbar__actions">
-      <!-- Removed "شروع پروژه" button -->
       <button class="navbar__toggle" id="menuToggle" aria-label="Toggle navigation">
         <span></span><span></span><span></span>
       </button>
@@ -657,8 +694,6 @@
         <p>انرژی پاک، آینده‌ای روشن</p>
       </div>
 
-      <!-- Removed CTA Button here -->
-
     </div>
   </div>
 </section>
@@ -669,6 +704,14 @@
       <div>
         <h2>پروژه‌های اخیر</h2>
         <p style="color: var(--text-muted); margin-top: 8px;">نگاهی به برخی از راهکارهای اجراشده توسط تیم ما</p>
+
+        <!-- Clear speed control bar (works on desktop & mobile) -->
+        <div class="speed-controls" role="group" aria-label="کنترل سرعت حرکت پروژه‌ها">
+          <span class="speed-controls-label">سرعت حرکت:</span>
+          <button type="button" class="speed-pill" data-speed="90">آهسته</button>
+          <button type="button" class="speed-pill active" data-speed="200">متوسط</button>
+          <button type="button" class="speed-pill" data-speed="420">سریع</button>
+        </div>
       </div>
       <div>
         <a href="pages/projects.html" class="btn-minimal" style="padding: 12px 32px; font-size: 1rem; background: transparent; color: var(--text-main); border: 1px solid var(--border-color);">مشاهده همه</a>
@@ -821,7 +864,6 @@
   <div class="container reveal">
     <h2>آماده شروع پروژه خورشیدی خود هستید؟</h2>
     <p>همین امروز با ما تماس بگیرید و از مشاوره رایگان بهره‌مند شوید. راهکار مناسب برای فضا، نیاز و بودجه شما طراحی می‌کنیم.</p>
-    <!-- Removed the CTA button here -->
   </div>
 </section>
 
@@ -840,35 +882,57 @@
   document.querySelectorAll(".reveal, .reveal-graphic")
     .forEach(el => revealObserver.observe(el));
 
-  // ===== 2. Infinite project slider =====
+  // ===== 2. Infinite project slider + clear speed controls =====
   const scrollContainer = document.getElementById('scrollContainer');
   const scrollRow = document.getElementById('projectScroll');
+  const speedButtons = document.querySelectorAll('.speed-pill');
 
   if (scrollContainer && scrollRow) {
+    // Duplicate the cards once for the seamless loop
     const cards = scrollRow.innerHTML;
     scrollRow.innerHTML = cards + cards;
+
     let isHovered = false;
     let isTouching = false;
-    const autoScrollSpeed = 60;
-    let lastScrollT = 0;
+    let autoScrollSpeed = 200; // Default = متوسط
+
+    // Wire up the visible speed buttons
+    speedButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        autoScrollSpeed = Number(btn.dataset.speed);
+        speedButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
 
     scrollContainer.addEventListener('mouseenter', () => isHovered = true);
     scrollContainer.addEventListener('mouseleave', () => isHovered = false);
     scrollContainer.addEventListener('touchstart', () => isTouching = true, { passive: true });
     scrollContainer.addEventListener('touchend', () => isTouching = false);
 
+    // Use real timestamp delta (no aggressive clamping so 420 vs 200 is clearly visible)
+    let lastT = performance.now();
+
     function autoScroll(now) {
-      const dt = Math.min(0.05, (now - (lastScrollT || now)) / 1000);
-      lastScrollT = now;
+      const dt = (now - lastT) / 1000;
+      lastT = now;
+
       if (!isHovered && !isTouching) {
         scrollContainer.scrollLeft -= autoScrollSpeed * dt;
-        if (Math.abs(scrollContainer.scrollLeft) >= (scrollContainer.scrollWidth / 2)) {
+
+        const halfWidth = scrollContainer.scrollWidth / 2;
+        if (Math.abs(scrollContainer.scrollLeft) >= halfWidth) {
           scrollContainer.scrollLeft = 0;
         }
       }
+
       requestAnimationFrame(autoScroll);
     }
-    requestAnimationFrame(autoScroll);
+
+    requestAnimationFrame((now) => {
+      lastT = now;
+      autoScroll(now);
+    });
   }
 
   // ==========================================
